@@ -1176,6 +1176,7 @@ MonoBehaviour:
     _anim: {fileID: 787582361}
   _MHCC:
     _joystick: {fileID: 2083478009}
+  _WMP: {fileID: 1085039627}
 --- !u!1 &1085039623
 GameObject:
   m_ObjectHideFlags: 0
@@ -1187,6 +1188,7 @@ GameObject:
   - component: {fileID: 1085039625}
   - component: {fileID: 1085039624}
   - component: {fileID: 1085039626}
+  - component: {fileID: 1085039627}
   m_Layer: 0
   m_Name: Sound
   m_TagString: Untagged
@@ -1244,6 +1246,22 @@ MonoBehaviour:
   _main: {fileID: 1198810289}
   _effect: {fileID: 416059269}
   _mixer: {fileID: 24100000, guid: e6758c09bb745ce418b7c666b51a6df5, type: 2}
+--- !u!114 &1085039627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1085039623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eccdfbe56c805774b9e4e0a6f7d9e8c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _minVolume: 0.6
+  _maxVolume: 1.1
+  _minPitch: 0.8
+  _maxPitch: 1.2
 --- !u!1 &1161124012
 GameObject:
   m_ObjectHideFlags: 0

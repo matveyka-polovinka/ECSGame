@@ -5,13 +5,15 @@ using Scellecs.Morpeh;
 
 public static class AddSystem
 {
+    public static WalkMonoPlayer WalkMonoPlayer;
     private static readonly ISystem[] Systems = 
     {
         new InputPlayerMove(),
         new InputPlayerJump(),
         new MoveRigidbodySystem(),
         new AnimationControlSystem(),
-        new PlayMovementAudioSystem(),
+        new PlayerSoundSystem(),
+        new PlayerWalkSoundSystem(WalkMonoPlayer),
     };
     public static SystemsGroup GetSystemGroup(SystemsGroup group)
     {

@@ -1,34 +1,26 @@
-﻿using Assets.Scripts.Infrastructure;
-using Assets.Scripts.InputProcessing;
+﻿using Assets.Scripts.InputProcessing;
 using Assets.Scripts.Movement;
 using Scellecs.Morpeh;
 using System.Collections.Generic;
+using System.Runtime.Serialization.Json;
 using UnityEngine;
 
 namespace Assets.Scripts.Audio
 {
-    public sealed class PlayMovementAudioSystem : ISystem
+    public sealed class PlayerSoundSystem : ISystem
     {    
         public World World { get; set; }
         private Filter _filter;
         private Stash<RigidbodyComponent> _rb;
         private Stash<InputComponent> _input;
+        private Stash<WalkFlag> _flags;
 
         private readonly Dictionary<PlayerSoundState, SoundInstruction> SOUNDS = new()
         {
-            {PlayerSoundState.Walk, new("Walk") },
             {PlayerSoundState.Jump, new("Jump") },
             {PlayerSoundState.Fall, new("Fall") },
         };
-        private PlayerSoundState _last = PlayerSoundState.Idle;
-        public PlayerSoundState State
-        {
-            set
-            {
-                if (_last == value || value == PlayerSoundState.Idle) Sound.StopPlayMain.Invoke();
-                else Sound.Play.Invoke(SOUNDS[value]);
-            }
-        }
+        public PlayerSoundState State { set => Sound.Play.Invoke(SOUNDS[value]); }
 
         public void Dispose() { }
 
@@ -41,6 +33,7 @@ namespace Assets.Scripts.Audio
 
             _rb = World.GetStash<RigidbodyComponent>();
             _input = World.GetStash<InputComponent>();
+            _flags = World.GetStash<WalkFlag>();
         }
 
         public void OnUpdate(float deltaTime)
@@ -50,12 +43,17 @@ namespace Assets.Scripts.Audio
                 Vector3 velocity = _rb.Get(entity).Value.velocity;
                 Vector3 input = _input.Get(entity).Value;
 
-                //if(velocity.y < 0) _player.State = PlayerSoundState.Fall;
+                ref WalkFlag wflag = ref _flags.Get(entity);
+                wflag.Value = false;
+
+                //if(velocity.y < 0) _entities.State = PlayerSoundState.Fall;
                 if (false) { }
 
                 else if (velocity.y > 0) State = PlayerSoundState.Jump;
-                else if (input != Vector3.zero) State = PlayerSoundState.Walk;
-                else State = PlayerSoundState.Idle;
+
+                else if (input != Vector3.zero && velocity.y == 0f) wflag.Value = true;
+
+                else Sound.StopPlayMain.Invoke();
             }
         }
 

@@ -1,3 +1,4 @@
+using Assets.Scripts.Audio;
 using Assets.Scripts.InputProcessing;
 using Assets.Scripts.MonoController;
 using Assets.Scripts.Movement;
@@ -14,6 +15,8 @@ public class MainHeroCustomizer
         Entity mainHero = world.CreateEntity();
 
         world.GetStash<MoveSpeed>().Add(mainHero, new MoveSpeed { Value = 10f });
+        world.GetStash<WalkFlag>().Add(mainHero, new WalkFlag { Value = false });
+
         world.GetStash<Velocity>().Add(mainHero);
         world.GetStash<InputComponent>().Add(mainHero);
         world.GetStash<GravityMarker>().Add(mainHero);
