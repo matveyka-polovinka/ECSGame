@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.UI.GameMessage
+namespace Assets.Scripts.UI.Messages
 {
     public class GameMessage : MonoBehaviour
     {
@@ -23,6 +23,9 @@ namespace Assets.Scripts.UI.GameMessage
                 case MessageType.ADVShow:
                     _messageList[0].SetActive(true);
                     break;
+                case MessageType.ADVGift:
+                    _messageList[1].SetActive(true);
+                    break;
             }
         }
         private void ClearMessage()
@@ -34,6 +37,6 @@ namespace Assets.Scripts.UI.GameMessage
     {
         None, 
         ADVShow,
-
+        ADVGift,
     }
 }

@@ -1,3 +1,4 @@
+using Assets.Scripts.UI.Gift;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -58,7 +59,8 @@ namespace Assets.Scripts.ADV
 
                     if (_timer > HighLimit)
                     {
-                        // Принудительная реклама с подарком
+                        GiftController.ADVShowSent?.Invoke();
+                        YG2.InterstitialAdvShow();
                     }
                     if (_timer < HighLimit && _timer > LowerLimit)
                     {
