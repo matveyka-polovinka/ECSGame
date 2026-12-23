@@ -1436,6 +1436,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87c12b477b98eb24f880adb2d60b2478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _joystick: {fileID: 1461079956}
   _target: {fileID: 787582359}
   _targetOffset: {x: 0, y: 1.5, z: 0}
   _rotationSpeed: 3
@@ -1851,9 +1852,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6e81d5751f51884794cc8be876a8479, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _messageList:
-  - {fileID: 1757316893}
-  - {fileID: 508030692}
 --- !u!1 &1414012329
 GameObject:
   m_ObjectHideFlags: 0
@@ -2150,6 +2148,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8135886326569738822, guid: 56fae09712773584fb63896d473a98ee, type: 3}
   m_PrefabInstance: {fileID: 1461079954}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1461079956 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8135886326569738823, guid: 56fae09712773584fb63896d473a98ee, type: 3}
+  m_PrefabInstance: {fileID: 1461079954}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba0d0e7a039f526499c356a3c5cd6d3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1493295036
 GameObject:
   m_ObjectHideFlags: 0
