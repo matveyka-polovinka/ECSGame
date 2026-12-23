@@ -1454,6 +1454,7 @@ MonoBehaviour:
   _collisionMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  _playerBody: {fileID: 787582359}
 --- !u!1 &1085039623
 GameObject:
   m_ObjectHideFlags: 0

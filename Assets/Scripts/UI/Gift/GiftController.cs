@@ -16,8 +16,8 @@ namespace Assets.Scripts.UI.Gift
         {
             ADVShowSent += ADVShowSentMethod;
             YG2.onCloseInterAdvWasShow += ADVShowCompleted;
-        }
 
+        }
 
         private void ADVShowSentMethod()
         {
@@ -29,11 +29,12 @@ namespace Assets.Scripts.UI.Gift
             {
                 GiveGift();
                 _isForcedSent = false;
+                FinishGiveGift();
             }
         }
         private void GiveGift()
         {
-            StartCoroutine(GiftCoroutine());
+            if (YG2.nowInterAdv) StartCoroutine(GiftCoroutine());
         }
         private IEnumerator GiftCoroutine()
         {
@@ -42,9 +43,12 @@ namespace Assets.Scripts.UI.Gift
             yield return new WaitForSeconds(2f);
 
             YG2.InterstitialAdvShow();
-            GameMessage.ShowMessage?.Invoke(MessageType.ADVGift);
-
+        }
+        private void FinishGiveGift()
+        {
             // ВЫДАДИМ ПОДАРОЧЕК
+
+            GameMessage.ShowMessage?.Invoke(MessageType.ADVGift);
 
             YG2.SaveProgress();
         }

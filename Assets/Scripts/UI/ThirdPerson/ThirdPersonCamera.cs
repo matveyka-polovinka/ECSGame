@@ -43,6 +43,11 @@ namespace Assets.Scripts.UI.ThirdPerson
         [SerializeField] private float _collisionRadius = 0.3f;
         [SerializeField] private LayerMask _collisionMask = ~0;
 
+        [Space]
+
+        [Header("Player body")]
+        [SerializeField] private Transform _playerBody;
+
         private float _yaw;
         private float _pitch = 20f;
         private float _targetDistance;
@@ -74,6 +79,7 @@ namespace Assets.Scripts.UI.ThirdPerson
             HandleZoom();
             UpdateCameraPosition();
         }
+        private void FixedUpdate() => _playerBody.rotation = new Quaternion(0f, transform.rotation.y, 0f, 0f);
 
         private void HandleRotation()
         {

@@ -34,7 +34,7 @@ namespace Assets.Scripts.ADV
         }
         private IEnumerator ADVCoroutine()
         {
-            if (!YG2.saves.isFirstStageAdvCompleted)
+            if (!YG2.saves.isFirstStageAdvCompleted)       // ПЕРВЫЙ ЭТАП ЩАДЯЩИХ ПОКАЗОВ
             {
                 while (true)
                 {
@@ -47,7 +47,7 @@ namespace Assets.Scripts.ADV
                 }
                 YG2.saves.isFirstStageAdvCompleted = true;
             }
-            else
+            else                                            // ПОЛНОЦЕННЫЕ ПОКАЗЫ РЕКЛАМЫ
             {
                 while (true)
                 {
@@ -59,8 +59,8 @@ namespace Assets.Scripts.ADV
 
                     if (_timer > HighLimit)
                     {
+                        //YG2.InterstitialAdvShow();
                         GiftController.ADVShowSent?.Invoke();
-                        YG2.InterstitialAdvShow();
                     }
                     if (_timer < HighLimit && _timer > LowerLimit)
                     {
